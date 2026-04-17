@@ -170,59 +170,70 @@ Ce profil devra être utilisé activement dans votre recherche, notamment pour c
 
 Un lien vers votre profil (ou un justificatif équivalent) devra être fourni dans **une carte spécifique Planner**.
 
+C'est une excellente idée. En BTS SIO, la compréhension du cycle **Push > Build > Deploy** est fondamentale, car c'est la base du CI/CD (Intégration et Déploiement Continus) que vous retrouverez en entreprise.
+
+Voici une version enrichie de votre sujet de TP, incluant les étapes de configuration de Jekyll et la surveillance du déploiement.
+
 ## 5. Création d’un portfolio / CV en ligne avec Jekyll
 
 Dans le cadre de votre recherche de stage, vous devez créer un **CV en ligne professionnel** sous forme de site web statique. Ce site servira de portfolio et devra présenter clairement votre profil, vos compétences et votre parcours.
 
-L’objectif est de vous initier à la publication d’un site web simple, versionné et accessible publiquement, tout en utilisant un outil largement utilisé en entreprise et dans les environnements de développement modernes.
+L’objectif est de vous initier à la publication d’un site web simple, versionné et accessible publiquement, tout en utilisant des outils modernes de développement.
 
-Un lien vers ce travail devra être fourni dans **une carte spécifique Planner**.
+### 5.1 Création et initialisation du dépôt
+1.  **Compte GitHub :** Si vous ne possédez pas encore de compte, créez-en un. Il doit être professionnel (ex: `nom-prenom`).
+2.  **Nouveau dépôt :** Créez un dépôt nommé `cv-en-ligne`.
+3.  **Fichiers de base :** À la racine de votre dépôt, créez un dossier nommé `docs` (ou travaillez à la racine). À l'intérieur, créez le fichier de configuration indispensable : `_config.yml`.
 
-### 5.1 Création du compte GitHub
+> **Attention à la syntaxe YAML :** Le fichier `_config.yml` est très strict. Respectez scrupuleusement l'espace après les deux-points `:` et n'utilisez pas de tabulations.
+> ```yaml
+> title: "CV - Votre Nom"
+> description: "Portfolio étudiant BTS SIO"
+> theme: minima
+> ```
 
-Si vous ne possédez pas encore de compte, vous devez créer un compte sur la plateforme GitHub. Ce compte devra être nominatif et professionnel (nom + prénom recommandé).
+### 5.2 Configuration de GitHub Pages et Jekyll
+Pour que GitHub transforme vos fichiers en site web, vous devez configurer la source de déploiement :
+1.  Allez dans les **Settings** de votre dépôt.
+2.  Dans le menu de gauche, cliquez sur **Pages**.
+3.  Sous **Build and deployment > Source**, sélectionnez **GitHub Actions**. 
+4.  GitHub vous proposera des modèles de "Static HTML" ou "Jekyll". Choisissez **Jekyll**. Cela créera automatiquement un fichier de workflow (`.github/workflows/jekyll-gh-pages.yml`) qui gérera la compilation de votre site à chaque "Push".
 
-Vous devez créerez un nouveau dépôt nommé `cv-en-ligne`.
-Ce dépôt contiendra l’ensemble des fichiers de votre portfolio.
+### 5.3 Surveillance de la compilation (Le cycle de vie)
+Une fois votre code poussé (Push) sur GitHub, vous devez vérifier que le site se génère correctement. Observez les indicateurs d'état à côté du message de votre dernier commit :
 
-### 5.2 Mise en place de GitHub Pages
+* 🟡 **Point jaune :** La compilation est en cours (GitHub Actions travaille).
+* ✅ **Check vert :** Le build est réussi, votre site est à jour.
+* ❌ **Croix rouge :** La compilation a échoué. 
 
-Vous devez activer la publication via GitHub Pages afin de rendre votre site accessible en ligne.
-
-Le site devra être accessible via une URL publique fournie par GitHub.
-
-### 5.3 Utilisation de Jekyll
-
-Votre site devra être construit à l’aide de Jekyll.
-
-Jekyll est un générateur de site statique permettant de créer facilement des sites web structurés à partir de fichiers Markdown et de modèles prédéfinis.
-
-Vous devez utiliser un thème simple proposé par GitHub Pages ou un thème Jekyll existant.
+**En cas d'échec (Croix rouge) :**
+1.  Cliquez sur l'onglet **Actions** en haut de votre dépôt.
+2.  Sélectionnez le workflow en erreur.
+3.  Cliquez sur l'étape **build** pour lire les logs et identifier l'erreur (souvent une erreur de syntaxe dans le `_config.yml` ou un fichier Markdown mal formaté).
 
 ### 5.4 Contenu obligatoire du portfolio
+Votre site devra être rédigé en **Markdown** (fichiers `.md`) et contenir au minimum :
+* **Page d’accueil :** Présentation succincte.
+* **Profil personnel :** Vos objectifs professionnels.
+* **Formation :** Votre parcours scolaire (Bac, BTS, etc.).
+* **Compétences techniques :** Langages, réseaux, outils maîtrisés.
+* **Projets réalisés :** Vos missions en cours de formation ou stages.
+* **Contact :** Mail professionnel ou lien LinkedIn.
 
-Votre site devra contenir au minimum les sections suivantes :
+### 5.5 Contraintes techniques et livrables
+* **Hébergement :** Via GitHub Pages uniquement.
+* **Moteur :** Utilisation de Jekyll obligatoire (gestion des thèmes et du Markdown).
+* **Qualité :** Contenu structuré, orthographe soignée et personnalisation du thème.
+* **Livrable :** Copiez l'URL publique de votre site (fournie dans l'onglet *Pages*) dans la **carte spécifique Planner** dédiée à ce travail.
 
-* Une page d’accueil avec votre présentation
-* Une section “À propos” ou profil personnel
-* Une section formation
-* Une section compétences techniques
-* Une section projets réalisés
-* Une section contact (mail professionnel ou réseau social)
-
-Le contenu doit être rédigé, structuré et professionnel. Les informations doivent être cohérentes avec votre CV PDF.
-
-### 5.5 Contraintes techniques
-
-Votre travail doit respecter les contraintes suivantes :
-
-* site hébergé via GitHub Pages
-* utilisation de Jekyll obligatoire
-* contenu structuré et lisible
-* absence de copie brute de template sans personnalisation
-* site accessible publiquement via une URL fonctionnelle
-
-
+### Rappel de la syntaxe Markdown pour votre contenu :
+| Rendu | Syntaxe |
+| :--- | :--- |
+| **Titre 1** | `# Mon Titre` |
+| **Titre 2** | `## Ma Section` |
+| **Gras** | `**Texte important**` |
+| **Lien** | `[Texte du lien](URL)` |
+| **Liste** | `* Élément de liste` |
 ## 6. Évaluation
 
 L’évaluation portera sur l’ensemble de votre démarche. Une attention particulière sera portée à la régularité du travail fourni, à la qualité des documents produits, ainsi qu’au sérieux du suivi des candidatures.
